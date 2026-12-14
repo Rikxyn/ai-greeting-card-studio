@@ -1,62 +1,73 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101323">
-<title>AI Greeting Card Studio</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10152d">
+<title>GreetStudio — AI Greeting Card Studio</title>
 <style>
-:root{--bg:#0c1020;--panel:#151b30;--panel2:#1c2440;--line:#303958;--text:#f5f7ff;--muted:#aab3ce;--blue:#6b8cff;--cyan:#62d8ef;--gold:#f4ca78}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29305c 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{width:min(100% - 28px,980px);margin:auto;padding:24px 0 54px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--cyan)}.pill{font-size:12px;color:#b9f3df;border:1px solid #326b61;background:#16352f;padding:6px 10px;border-radius:99px}
-.hero{text-align:center;margin:22px auto 26px;max-width:680px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:1fr;gap:18px}.panel{background:linear-gradient(145deg,rgba(29,37,66,.96),rgba(18,24,43,.96));border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 16px 50px #0003}.panel h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
-label{display:block;font-size:13px;font-weight:650;margin:14px 0 7px}textarea,input,select{width:100%;background:#0e1427;border:1px solid #384365;border-radius:12px;padding:13px;color:var(--text);font:inherit;outline:none}textarea{min-height:116px;resize:vertical}textarea:focus,input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #62d8ef20}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{border:1px solid #465273;background:#202945;color:#dce5ff;border-radius:99px;padding:7px 11px;font-size:12px}
-button{border:0;border-radius:13px;padding:13px 17px;font:700 14px system-ui;cursor:pointer}.primary{background:linear-gradient(100deg,#5275ff,#39bddd);color:#07101f;width:100%;margin-top:16px}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#273250;color:#f2f5ff;border:1px solid #465273}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
-.status{font-size:13px;color:var(--muted);min-height:22px;margin-top:12px}.status.error{color:#ffaaa9}.result{display:none;margin-top:18px}.result.show{display:block}.art{width:100%;display:block;border-radius:16px;border:1px solid #465273;background:#0b1020;max-height:720px;object-fit:contain}.hint{font-size:12px;color:var(--muted);margin-top:10px}.footer{text-align:center;color:#75809f;font-size:12px;margin-top:28px}
-@media(min-width:760px){.grid{grid-template-columns:.9fr 1.1fr}.panel{padding:24px}.hero{margin-top:32px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top"><div class="brand">GREET<span>STUDIO</span></div><div class="pill">AI IMAGE STUDIO · BETA</div></header>
-  <section class="hero"><div class="eyebrow">Create something memorable</div><h1>Design your greeting,<br><span style="color:var(--gold)">your way.</span></h1><p>Ubah ide sederhana menjadi visual kartu ucapan dengan bantuan AI.</p></section>
-  <main class="grid">
-    <section class="panel">
-      <h2>01 / Design brief</h2><p class="sub">Ceritakan desain yang ingin kamu buat.</p>
-      <label for="prompt">Deskripsi desain</label>
-      <textarea id="prompt" maxlength="1400" placeholder="Contoh: Kartu ucapan Tahun Baru 2027 dengan langit malam navy, kembang api emas, ornamen bintang halus, elegan dan premium. Sisakan ruang kosong di tengah untuk teks ucapan.">A premium New Year 2027 greeting card background, deep midnight navy and royal purple night sky, elegant champagne-gold fireworks, delicate glowing stars, subtle ornamental gold frame, luxurious festive atmosphere, beautiful balanced composition, generous clean empty space in the center for adding a personal greeting later, no text, no letters, no watermark.</textarea>
-      <div class="chips"><button class="chip" type="button" data-prompt="Elegant birthday card background with soft pastel flowers, warm cream tones, delicate gold accents, generous empty space for greeting text, no text.">Birthday</button><button class="chip" type="button" data-prompt="Romantic anniversary card background, blush pink and burgundy palette, elegant roses, soft glowing lights, refined composition, empty center for message, no text.">Romantic</button><button class="chip" type="button" data-prompt="Minimalist graduation greeting card background, midnight blue with gold confetti, elegant academic celebration, clean typography space, no text.">Graduation</button></div>
-      <label for="style">Format gambar</label><select id="style"><option value="portrait">Portrait — kartu vertikal</option><option value="square">Square — kotak</option><option value="landscape">Landscape — horizontal</option></select>
-      <button class="primary" id="generate">✦ Generate design</button>
-      <div class="status" id="status" aria-live="polite">Siap membuat desain pertamamu.</div>
-      <p class="hint">Catatan: generator membuat latar/ilustrasi. Nama dan tulisan ucapan akan ditambahkan sebagai layer terpisah pada tahap editor berikutnya.</p>
-    </section>
-    <section class="panel">
-      <h2>02 / Your design</h2><p class="sub">Hasil gambar akan muncul di sini.</p>
-      <div id="empty" style="min-height:300px;border:1px dashed #465273;border-radius:16px;display:grid;place-items:center;text-align:center;padding:25px;color:#9da9c7"><div><div style="font-size:42px;margin-bottom:8px">✧</div><strong>Belum ada desain</strong><br><span style="font-size:13px">Tulis prompt lalu tekan Generate design.</span></div></div>
-      <div class="result" id="result"><img class="art" id="art" alt="AI-generated greeting card design"><div class="actions"><button class="secondary" id="download">Download image</button><button class="secondary" id="again">Generate again</button></div><div class="hint">Gambar hasil generate dapat disimpan ke galeri/perangkat.</div></div>
-    </section>
-  </main>
-  <div class="footer">GREETSTUDIO · Private project in development · AI generation availability depends on your Cloudflare free quota.</div>
-</div>
+:root{--navy:#10152d;--panel:#1b2342;--line:#354064;--cyan:#5ce1ef;--gold:#f5cf70;--muted:#aab4cf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#27234e 0,var(--navy) 45%);color:#f7f8ff;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(100%,760px);margin:auto;padding:22px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:34px}.brand{font-weight:800;letter-spacing:1px;font-size:20px}.brand span{color:var(--cyan)}.pill{font-size:12px;color:#b8f4dc;border:1px solid #347b6a;background:#163d3a;padding:7px 12px;border-radius:30px}
+.hero{text-align:center;margin:26px 0 38px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:700}.hero h1{font-size:clamp(34px,8vw,54px);line-height:1.08;margin:16px 0}.hero h1 span{color:var(--gold)}.hero p,.muted{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#1c2545ee,#151c36ee);border:1px solid #344064;border-radius:28px;padding:22px;margin:18px 0;box-shadow:0 18px 55px #05081755}.panel h2{font-size:23px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:650;margin:14px 0 7px}textarea,input,select{width:100%;background:#0d1429;color:white;border:1px solid #3b486d;border-radius:15px;padding:14px;font:inherit;outline:none}textarea{min-height:116px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+button{border:0;border-radius:15px;padding:14px 17px;font:700 15px system-ui;cursor:pointer;color:#10152d;background:linear-gradient(100deg,#6478ff,#48d5e5)}button:disabled{opacity:.55;cursor:wait}.secondary{color:#eef2ff;background:#293454;border:1px solid #465477}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.actions button{flex:1;min-width:135px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{background:#273251;color:#dce5ff;border:1px solid #455477;padding:8px 12px;border-radius:30px;font-size:13px}
+.status{font-size:13px;color:var(--muted);margin-top:12px;min-height:22px}.result-img{width:100%;display:block;border-radius:20px;border:1px solid #475579;margin:16px 0;max-height:680px;object-fit:contain;background:#0a1021}
+.hidden{display:none!important}
+.editor-grid{display:grid;grid-template-columns:1fr;gap:18px}.preview-wrap{background:#0d1429;border:1px solid #3b486d;border-radius:20px;padding:12px}
+.card-preview{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:12px;background:#10152d center/cover no-repeat;isolation:isolate}
+.card-preview:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080d2410,#080d2466);z-index:-1}
+.card-text{position:absolute;left:9%;right:9%;text-align:center;text-shadow:0 2px 9px #000b;overflow-wrap:anywhere}
+.card-kicker{top:17%;font-size:clamp(11px,3vw,17px);letter-spacing:3px;color:#fff0c4}
+.card-title{top:29%;font-family:Georgia,serif;font-size:clamp(34px,10vw,66px);font-weight:800;color:var(--gold);line-height:1.1}
+.card-to{top:47%;font-size:clamp(13px,3.7vw,20px);color:white}
+.card-message{top:55%;font-family:Georgia,serif;font-size:clamp(13px,3.5vw,19px);line-height:1.45;color:#fff}
+.card-from{bottom:12%;font-size:clamp(12px,3.2vw,17px);color:#ffe8aa}
+.card-preview.no-decor .card-kicker,.card-preview.no-decor .card-from{display:none}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toggle{display:flex;align-items:center;gap:9px;color:#dbe4ff;margin:10px 0}.toggle input{width:auto;accent-color:#55d9e7}
+.small{font-size:12px;color:var(--muted)}.notice{border:1px solid #5b5278;background:#282344;padding:12px;border-radius:14px;color:#d9d5f5;font-size:13px}
+@media(min-width:680px){.editor-grid{grid-template-columns:1fr 1fr;align-items:start}.preview-wrap{position:sticky;top:14px}.wrap{padding-top:30px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">GREET<span>STUDIO</span></div><div class="pill">AI IMAGE STUDIO · BETA</div></header>
+<section class="hero"><div class="eyebrow">CREATE SOMETHING MEMORABLE</div><h1>Design your greeting,<br><span>your way.</span></h1><p>Ubah ide sederhana menjadi visual kartu ucapan dengan bantuan AI.</p></section>
+<section class="panel" id="designPanel"><h2>01 / Design brief</h2><p class="sub">Ceritakan desain yang ingin kamu buat.</p>
+<label for="prompt">Deskripsi desain</label><textarea id="prompt">A premium New Year 2027 greeting card background, deep midnight navy and royal purple night sky, elegant champagne-gold fireworks, delicate glowing stars, subtle ornamental gold frame, luxurious festive atmosphere, clean empty center area for greeting text, no words, no letters, no typography, portrait composition.</textarea>
+<div class="chips"><button class="chip" data-prompt="A cheerful birthday greeting card background with pastel balloons, soft confetti, warm colors, empty center, no text.">Birthday</button><button class="chip" data-prompt="A romantic greeting card background with elegant blush pink flowers, warm candlelight, delicate gold details, empty center, no text.">Romantic</button><button class="chip" data-prompt="A graduation greeting card background with navy blue, gold confetti, graduation cap and elegant light, empty center, no text.">Graduation</button></div>
+<label for="format">Format gambar</label><select id="format"><option value="portrait">Portrait — kartu vertikal</option><option value="square">Square — persegi</option><option value="landscape">Landscape — horizontal</option></select>
+<div class="actions"><button id="generate">✦ Generate design</button></div><div class="status" id="genStatus">Siap membuat desain pertamamu.</div>
+<div class="small">Generator membuat latar/ilustrasi. Nama dan tulisan ucapan ditambahkan sebagai layer teks terpisah.</div></section>
+<section class="panel hidden" id="resultPanel"><h2>02 / Your design</h2><p class="sub">Hasil gambar AI kamu.</p><img id="resultImage" class="result-img" alt="Hasil desain AI"><div class="actions"><button class="secondary" id="downloadBackground">Download background</button><button class="secondary" id="again">Generate again</button><button id="openEditor">Lanjut ke editor →</button></div></section>
+<section class="panel hidden" id="editorPanel"><h2>03 / Layered editor</h2><p class="sub">Atur tulisan kartu. Perubahan langsung terlihat di preview.</p>
+<div class="editor-grid"><div class="preview-wrap"><div class="card-preview" id="cardPreview">
+<div class="card-text card-kicker" id="previewKicker">HAPPY NEW YEAR</div><div class="card-text card-title" id="previewTitle">2027</div><div class="card-text card-to" id="previewTo">Untuk: Sahabatku</div><div class="card-text card-message" id="previewMessage">Semoga tahun baru membawa kebahagiaan, kesehatan, dan banyak kesempatan indah.</div><div class="card-text card-from" id="previewFrom">Dengan hangat, Riki</div></div>
+<div class="actions"><button id="downloadCard">Download kartu</button></div><p class="small">Preview ini menggabungkan background AI dengan teks yang bisa kamu edit.</p></div>
+<div>
+<label for="recipient">Nama penerima</label><input id="recipient" value="Sahabatku" maxlength="45">
+<label for="sender">Nama pengirim</label><input id="sender" value="Riki" maxlength="45">
+<label for="message">Pesan ucapan</label><textarea id="message">Semoga tahun baru membawa kebahagiaan, kesehatan, dan banyak kesempatan indah.</textarea>
+<div class="field-row"><div><label for="titleText">Judul utama</label><input id="titleText" value="2027" maxlength="25"></div><div><label for="kicker">Tulisan kecil</label><input id="kicker" value="HAPPY NEW YEAR" maxlength="30"></div></div>
+<label for="fontColor">Warna teks</label><select id="fontColor"><option value="#f5cf70">Champagne gold</option><option value="#ffffff">Putih</option><option value="#9be7f2">Cyan</option><option value="#ffc4dd">Pink</option></select>
+<label for="fontStyle">Gaya judul</label><select id="fontStyle"><option value="Georgia,serif">Elegant serif</option><option value="system-ui,sans-serif">Modern sans-serif</option><option value="cursive">Handwritten</option></select>
+<label class="toggle"><input type="checkbox" id="showKicker" checked> Tampilkan tulisan kecil</label><label class="toggle"><input type="checkbox" id="showFrom" checked> Tampilkan nama pengirim</label>
+<div class="notice">Setiap elemen teks adalah layer terpisah. Pada tahap berikutnya kita akan menambahkan pengaturan posisi, ornamen yang bisa dipindah, amplop, dan link kartu khusus.</div>
+</div></div></section>
+<footer class="small" style="text-align:center;margin-top:28px">GREETSTUDIO · Project in development · AI availability depends on Cloudflare quota</footer>
+</main>
 <script>
-const promptEl=document.getElementById('prompt'), statusEl=document.getElementById('status'), generateBtn=document.getElementById('generate');
-let currentImage='';
-document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>promptEl.value=b.dataset.prompt));
-async function generate(){
- const prompt=promptEl.value.trim(); if(!prompt){statusEl.textContent='Isi deskripsi desain terlebih dahulu.';statusEl.className='status error';return}
- generateBtn.disabled=true;statusEl.className='status';statusEl.textContent='AI sedang membuat desain. Proses bisa memerlukan waktu...';
- document.getElementById('empty').style.display='grid';document.getElementById('result').classList.remove('show');
- try{
-  const response=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,format:document.getElementById('style').value})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||'Generate gagal. Coba lagi.');
-  currentImage=data.dataUri;document.getElementById('art').src=currentImage;document.getElementById('empty').style.display='none';document.getElementById('result').classList.add('show');statusEl.textContent='Desain berhasil dibuat. Kamu bisa menyimpannya ke perangkat.';
- }catch(e){statusEl.textContent=e.message;statusEl.className='status error'}
- finally{generateBtn.disabled=false}
-}
-generateBtn.addEventListener('click',generate);document.getElementById('again').addEventListener('click',generate);
-document.getElementById('download').addEventListener('click',()=>{if(!currentImage)return;const a=document.createElement('a');a.href=currentImage;a.download='greeting-card-design.jpg';document.body.appendChild(a);a.click();a.remove()});
-</script>
-</body></html>
+const $=id=>document.getElementById(id);let generatedData=null;let currentFormat='portrait';
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>{$('prompt').value=b.dataset.prompt;}));
+function setStatus(t){$('genStatus').textContent=t}
+async function generate(){const prompt=$('prompt').value.trim();if(!prompt){setStatus('Isi deskripsi desain terlebih dahulu.');return}
+$('generate').disabled=true;setStatus('Sedang membuat desain dengan AI. Mohon tunggu...');currentFormat=$('format').value;
+try{const res=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,format:currentFormat})});const data=await res.json();if(!res.ok)throw new Error(data.error||'Gagal membuat gambar.');generatedData=data.image;$('resultImage').src=generatedData;$('resultPanel').classList.remove('hidden');$('editorPanel').classList.add('hidden');setStatus('Desain berhasil dibuat!');$('resultPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+catch(e){setStatus('Terjadi kendala: '+e.message)}finally{$('generate').disabled=false}}
+$('generate').addEventListener('click',generate);$('again').addEventListener('click',generate);
+$('downloadBackground').addEventListener('click',()=>downloadData(generatedData,'greetstudio-background.png'));
+$('openEditor').addEventListener('click',()=>{if(!generatedData)return;$('cardPreview').style.backgroundImage=`url("${generatedData}")`;$('editorPanel').classList.remove('hidden');updatePreview();$('editorPanel').scrollIntoView({behavior:'smooth',block:'start'})});
+function updatePreview(){$('previewTo').textContent='Untuk: '+$('recipient').value;$('previewFrom').textContent='Dengan hangat, '+$('sender').value;$('previewMessage').textContent=$('message').value;$('previewTitle').textContent=$('titleText').value;$('previewKicker').textContent=$('kicker').value;const c=$('fontColor').value;$('previewTitle').style.color=c;$('previewKicker').style.color=c;$('previewFrom').style.color=c;$('previewTitle').style.fontFamily=$('fontStyle').value;$('previewKicker').style.display=$('showKicker').checked?'':'none';$('previewFrom').style.display=$('showFrom').checked?'':'none'}
+['recipient','sender','message','titleText','kicker','fontColor','fontStyle','showKicker','showFrom'].forEach(id=>$(id).addEventListener('input',updatePreview));
+function downloadData(data,name){if(!data)return;const a=document.createElement('a');a.href=data;a.download=name;document.body.appendChild(a);a.click();a.remove()}
+$('downloadCard').addEventListener('click',()=>{const image=new Image();image.onload=()=>{const box=$('cardPreview');const rect=box.getBoundingClientRect();const ratio=3/4;const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1440;const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0,1080,1440);ctx.fillStyle='#070b1e22';ctx.fillRect(0,0,1080,1440);ctx.textAlign='center';ctx.shadowColor='#000';ctx.shadowBlur=12;const center=540;const color=$('fontColor').value;ctx.fillStyle=color;ctx.font='bold 34px Arial';if($('showKicker').checked)ctx.fillText($('kicker').value.toUpperCase(),center,300);ctx.font='bold 112px Georgia';ctx.fillText($('titleText').value,center,540);ctx.shadowBlur=7;ctx.fillStyle='#fff';ctx.font='36px Arial';ctx.fillText('Untuk: '+$('recipient').value,center,690);const lines=wrapText(ctx,$('message').value,850);ctx.font='34px Georgia';let y=770;lines.slice(0,5).forEach(line=>{ctx.fillText(line,center,y);y+=48});if($('showFrom').checked){ctx.fillStyle=color;ctx.font='30px Arial';ctx.fillText('Dengan hangat, '+$('sender').value,center,1270)}canvas.toBlob(blob=>{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='kartu-ucapan-greetstudio.png';a.click();URL.revokeObjectURL(url)},'image/png')};image.onerror=()=>alert('Gagal memuat background. Coba generate ulang.');image.src=generatedData});
+function wrapText(ctx,text,maxWidth){const words=text.split(/\s+/);const lines=[];let line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
+</script></body></html>
