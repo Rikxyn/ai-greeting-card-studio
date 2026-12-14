@@ -1,56 +1,28 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-
     if (url.pathname === "/api/generate" && request.method === "POST") {
       try {
-        const contentType = request.headers.get("content-type") || "";
-        if (!contentType.includes("application/json")) {
-          return Response.json({ error: "Request harus berupa JSON." }, { status: 415 });
-        }
-
         const body = await request.json();
-        const prompt = typeof body.prompt === "string" ? body.prompt.trim() : "";
-        const format = ["portrait", "square", "landscape"].includes(body.format)
-          ? body.format : "portrait";
-
+        const prompt = String(body.prompt || "").trim();
         if (!prompt) return Response.json({ error: "Prompt tidak boleh kosong." }, { status: 400 });
-        if (prompt.length > 1400) return Response.json({ error: "Prompt maksimal 1400 karakter." }, { status: 400 });
-
-        const shape = format === "landscape"
-          ? "wide horizontal composition"
-          : format === "square"
-            ? "square composition"
-            : "vertical portrait composition";
-
-        const finalPrompt = `${prompt}. ${shape}. Create a polished high-quality greeting card artwork. Do not include any readable text, letters, numbers, logos, or watermark.`;
-
+        if (prompt.length > 1200) return Response.json({ error: "Prompt terlalu panjang (maksimal 1200 karakter)." }, { status: 400 });
+        const format = ["portrait", "square", "landscape"].includes(body.format) ? body.format : "portrait";
+        const dimensions = format === "square" ? { width: 1024, height: 1024 } : format === "landscape" ? { width: 1440, height: 1024 } : { width: 1024, height: 1440 };
         const result = await env.AI.run("@cf/black-forest-labs/flux-1-schnell", {
-          prompt: finalPrompt,
+          prompt: `${prompt}. Aspect ratio ${format}.`,
+          ...dimensions,
           steps: 4
         });
-
-        if (!result || !result.image) {
-          return Response.json({ error: "Model AI tidak mengembalikan gambar." }, { status: 502 });
-        }
-
-        return Response.json({
-          dataUri: `data:image/jpeg;base64,${result.image}`
-        }, {
-          headers: { "Cache-Control": "no-store" }
-        });
+        let image;
+        if (result?.image) image = `data:image/png;base64,${result.image}`;
+        else if (typeof result === "string") image = result.startsWith("data:") ? result : `data:image/png;base64,${result}`;
+        else throw new Error("AI tidak mengembalikan gambar.");
+        return Response.json({ image });
       } catch (error) {
-        const message = String(error?.message || error);
-        const quota = /quota|limit|neurons|billing|capacity/i.test(message);
-        return Response.json({
-          error: quota
-            ? "Kuota AI gratis sedang habis atau model sedang penuh. Coba lagi nanti."
-            : "Generate gagal: " + message.slice(0, 220)
-        }, { status: 500 });
+        return Response.json({ error: error?.message || "Terjadi kesalahan saat membuat gambar." }, { status: 500 });
       }
     }
-
-    if (env.ASSETS) return env.ASSETS.fetch(request);
-    return new Response("AI Greeting Card Studio is running.", { status: 200 });
+    return env.ASSETS.fetch(request);
   }
 };
